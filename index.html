@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arctic Ocean &amp; Polar Wildlife Field Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!--depth meter-->
+  <aside class="side-depth-meter" aria-label="Ocean Depth Progress">
+    <span class="meter-top-label">DEPTH</span>
+    <div class="meter-track">
+      <div class="meter-fill" id="meterFill"></div>
+    </div>
+    <span class="meter-readout" id="meterReadout">0m</span>
+  </aside>
+
+  <!--intro-->
+  <header class="hero-intro" id="top">
+    <div class="hero-inner">
+      <p class="expedition-tag">POLAR MARINE EXPEDITION · 78°N</p>
+      <h1>Arctic Ocean &amp; Polar Wildlife Field Guide</h1>
+      <p class="hero-desc">
+        Welcome aboard. Start at the frigid surface and scroll down through the ocean layers to spot polar wildlife! Click any animal to open its field notes and learn more about it!
+      </p>
+      <div class="hero-actions">
+        <a href="#layer-surface" class="hero-btn primary-hero-btn">Begin Descent &darr;</a>
+        <a href="#trivia-section" class="hero-btn secondary-hero-btn">Jump to Trivia</a>
+      </div>
+    </div>
+  </header>
+
+  <!--scroll-through-->
+  <main class="ocean-column">
+    <!--1-->
+    <section class="depth-layer layer-surface" id="layer-surface" data-depth="25m">
+      <div class="layer-header">
+        <span class="layer-badge">0m – 50m · PACK ICE &amp; SUNLIT SURFACE</span>
+        <h2>Surface &amp; Sea-Ice Edge</h2>
+        <p>Sunlight filters through drifting floes where marine mammals and seabirds breathe at leads and hunt near the ice.</p>
+      </div>
+      <div class="animal-stage" data-layer="surface"></div>
+    </section>
+
+    <!--2-->
+    <section class="depth-layer layer-twilight" id="layer-twilight" data-depth="450m">
+      <div class="layer-header">
+        <span class="layer-badge">50m – 1,000m · GLACIAL SHELF &amp; TWILIGHT</span>
+        <h2>Polar Twilight Zone</h2>
+        <p>Dim blue light fades as pressure rises—home to deep-diving whales, graceful sea angels, and cold-water jellies.</p>
+      </div>
+      <div class="animal-stage" data-layer="twilight"></div>
+    </section>
+
+    <!--3-->
+    <section class="depth-layer layer-abyss" id="layer-abyss" data-depth="2,400m">
+      <div class="layer-header">
+        <span class="layer-badge">1,000m+ · POLAR ABYSS</span>
+        <h2>The Deep Arctic Basin</h2>
+        <p>Pitch-dark, near-freezing waters where ancient sharks and antifreeze-adapted fish move slowly across the seafloor.</p>
+      </div>
+      <div class="animal-stage" data-layer="abyss"></div>
+    </section>
+
+    <!--trivia-->
+    <section class="trivia-section" id="trivia-section" data-depth="2,400m">
+      <div class="trivia-card">
+        <span class="layer-badge">FIELD LOG CHECK</span>
+        <h2>Arctic Wildlife Trivia</h2>
+        <div id="triviaQuizBox">
+          <div class="trivia-top-row">
+            <span id="triviaCounter">Question 1 of 5</span>
+            <span id="triviaScore">Score: 0</span>
+          </div>
+          <h3 id="triviaQuestion"></h3>
+          <div class="trivia-options" id="triviaOptions"></div>
+          <p class="trivia-explain hidden" id="triviaExplain"></p>
+          <button type="button" class="trivia-next-btn hidden" id="triviaNextBtn">Next Question &rarr;</button>
+        </div>
+
+        <div class="trivia-done hidden" id="triviaDoneBox">
+          <h3>Field Check Complete!</h3>
+          <p id="triviaResultText"></p>
+          <button type="button" class="trivia-next-btn" id="triviaRestartBtn">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--notes -->
+  <div class="modal-overlay hidden" id="animalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-header-row">
+        <img id="modalImg" src="" alt="" class="modal-animal-img" />
+        <div>
+          <span class="modal-depth-pill" id="modalDepthPill"></span>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-sci" id="modalSci"></p>
+          <p class="modal-meta" id="modalMeta"></p>
+        </div>
+      </div>
+      <div class="modal-details">
+        <div class="detail-block">
+          <h4>Cold-Water Adaptation</h4>
+          <p id="modalAdapt"></p>
+        </div>
+        <div class="detail-block">
+          <h4>Diet</h4>
+          <p id="modalDiet"></p>
+        </div>
+        <div class="detail-block">
+          <h4>Habitat</h4>
+          <p id="modalHabitat"></p>
+        </div>
+        <div class="detail-block">
+          <h4>Field Note</h4>
+          <p id="modalNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
